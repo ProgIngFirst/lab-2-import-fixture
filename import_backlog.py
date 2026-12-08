@@ -97,7 +97,7 @@ def import_items(repository, project_number, items, milestone_names, links):
 
     issues = {}
     for issue in api(f"{endpoint}/issues?per_page=100&state=all", paginate=True):
-        if "pull_request" in issue:
+        if "pull_request" in issue or issue.get("state_reason") == "duplicate":
             continue
         marker = IMPORT_MARKER.search(issue["body"] or "")
         if marker:
